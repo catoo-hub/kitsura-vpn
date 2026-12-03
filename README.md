@@ -1,17 +1,17 @@
 <div align="center">
-  
+
   ![Kitsura VPN Background](./src-tauri/images/background.png)
-  
+
   <h1>
     <img src="./src-tauri/icons/icon.png" alt="Kitsura VPN" width="64" />
     Kitsura VPN
   </h1>
-  
+
   <p>
-    <strong>A modern VPN client built with Rust & <a href="https://github.com/tauri-apps/tauri">Tauri</a></strong><br>
+    <strong>A desktop proxy client built with Rust & <a href="https://github.com/tauri-apps/tauri">Tauri</a></strong><br>
     Fork of <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge Rev</a>
   </p>
-  
+
   <p>
     <a href="https://github.com/catoo-hub/kitsura-vpn/releases">
       <img src="https://img.shields.io/github/v/release/catoo-hub/kitsura-vpn?style=for-the-badge&logo=github" alt="Latest Release">
@@ -23,216 +23,70 @@
       <img src="https://img.shields.io/github/stars/catoo-hub/kitsura-vpn?style=for-the-badge&logo=star" alt="Stars">
     </a>
   </p>
-  
-</div>
-
----
-
-## 🌟 About Kitsura VPN
-
-**Kitsura VPN** is a powerful, cross-platform VPN client that combines the robustness of Rust with the elegance of modern web technologies. Built on the reliable foundation of Clash Verge Rev, it offers a seamless VPN experience with advanced features and beautiful user interface.
-
-### ✨ Key Highlights
-
-- 🚀 **Lightning Fast**: Built with Rust for maximum performance
-- 🎨 **Beautiful UI**: Modern interface with dark/light themes
-- 🌍 **Cross-Platform**: Windows, Linux, and macOS support
-- 🔒 **Secure**: Advanced encryption and privacy protection
-- 🛡️ **Reliable**: Based on proven Clash Meta technology
-
-## 📸 Preview
-
-<!-- <div align="center">
-  
-| 🌙 Dark Theme | ☀️ Light Theme |
-| :---: | :---: |
-| ![Dark Preview](./docs/preview_dark.png) | ![Light Preview](./docs/preview_light.png) |
-
-_Experience Kitsura VPN in both elegant dark and clean light themes_
-
-</div> -->
-
-## 📥 Installation
-
-<div align="center">
-
-### 🚀 Quick Download
-
-<a href="https://github.com/catoo-hub/kitsura-vpn/releases/latest">
-  <img src="https://img.shields.io/badge/Download-Latest%20Release-blue?style=for-the-badge&logo=download" alt="Download Latest Release">
-</a>
 
 </div>
 
-### 💻 Supported Platforms
+[English](README.md) · [Русский](README-RU.md)
 
-| Platform       | Architecture         | Status          |
-| -------------- | -------------------- | --------------- |
-| 🪟 **Windows** | x64, ARM64           | ✅ Full Support |
-| 🐧 **Linux**   | x64, ARM64           | ⌛ Soon         |
-| 🍎 **macOS**   | Intel, Apple Silicon | ⌛ Soon         |
+## About
 
-> **Note**: Windows 7 is no longer supported. Please use Windows 10 or later.
+Kitsura VPN is a desktop proxy client derived from [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev). It combines a React / TypeScript interface, a Rust / Tauri 2 desktop layer, and the [Mihomo](https://github.com/MetaCubeX/mihomo) proxy core.
 
-### 📱 Stay Updated
+This repository contains the Kitsura adaptation of that upstream work. Features inherited from Clash Verge Rev and Mihomo should not be read as original Kitsura implementations. The upstream acknowledgements and GPL license remain applicable.
 
-**Telegram Channel**: [Join our community](https://t.me/kitsuravpn)
+## Features
 
----
+- Profile and subscription management, proxy selection, and rule editing.
+- System proxy integration and TUN mode through the proxy core and service integration.
+- Light/dark themes, translated UI, and configuration editing with Monaco.
+- WebDAV backup and synchronization.
 
-## 🎯 Features
+## Installation and status
 
-<div align="center">
+Download an artifact for your platform from [releases](https://github.com/catoo-hub/kitsura-vpn/releases). Windows is the primary target. The source also contains Linux and macOS integration; the presence of that code is not a guarantee of working packages or tested support on every platform and architecture.
 
-### 🛠️ Core Technology
+You need your own proxy configuration or subscription. No service credentials are bundled.
 
-</div>
+## Development
 
-- **🦀 Rust Foundation**: Built on the powerful Rust framework for maximum performance and safety
-- **⚡ Tauri 2**: Leveraging the latest Tauri 2 framework for modern desktop applications
-- **🔥 Clash Meta**: Integrated [Clash.Meta (mihomo)](https://github.com/MetaCubeX/mihomo) kernel with alpha version support
+Use **Node.js 22** (as in the release workflow), **pnpm 9.13.2** (`packageManager`), a current stable **Rust** toolchain, and the native dependencies for Tauri 2 on your OS. See [CONTRIBUTING.md](CONTRIBUTING.md) for platform prerequisites.
 
-<div align="center">
-
-### 🎨 User Experience
-
-</div>
-
-- **🌈 Beautiful Interface**: Clean, intuitive UI with customizable theme colors
-- **🎭 Dual Themes**: Elegant dark mode and clean light mode
-- **🎨 CSS Injection**: Advanced customization with CSS injection supports
-
-<div align="center">
-
-### 🔧 Advanced Features
-
-</div>
-
-- **📁 Config Management**: Smart configuration file management with syntax highlighting
-- **🛡️ System Integration**: System proxy and guard with TUN (Virtual NIC) mode
-- **✏️ Visual Editing**: Intuitive node and rule editing interface
-- **☁️ WebDAV Sync**: Configuration backup and synchronization via WebDAV
-
-<div align="center">
-
-### 🌐 Multi-Language Support
-
-</div>
-
-- **🗣️ 13 Languages**: English, Russian, Chinese, Japanese, Korean, and more
-- **🌍 Global Ready**: Internationalized interface for worldwide users
-
-## 🛠️ Development
-
-<div align="center">
-
-### 🚀 Quick Start
-
-</div>
-
-Ready to contribute? See [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed development guidelines.
-
-### 📋 Prerequisites
-
-- **Node.js** 18+ and **pnpm**
-- **Rust** 1.70+ toolchain
-- **Tauri** development environment
-
-### 🔨 Build & Run
-
-```bash
-# Install dependencies
-pnpm install
-
-# Check project health
-pnpm run check
-
-# Start development server
+```sh
+git clone https://github.com/catoo-hub/kitsura-vpn.git
+cd kitsura-vpn
+pnpm install --frozen-lockfile
+pnpm run prebuild
 pnpm dev
+```
 
-# Build for production
+`prebuild` downloads the proxy cores and platform resources into generated directories; it needs network access and a working `rustc`. Review `scripts/prebuild.mjs` before using it in a restricted environment. `pnpm dev` launches the Tauri app; `pnpm run web:dev` starts only the Vite frontend.
+
+Available checks and builds, as defined in `package.json`:
+
+```sh
+pnpm run web:build
+pnpm run format:check
+pnpm run clippy
 pnpm build
 ```
 
-### 🎯 Development Commands
+`web:build` runs TypeScript checking and builds the frontend. `clippy` checks Rust; it needs the prepared native resources. `build` creates a desktop bundle for the host platform. Cross-compilation needs the appropriate target and native toolchain; there are no `build:windows`, `build:linux`, or `build:macos` scripts.
 
-```bash
-# Version management
-pnpm run release-version <version>  # Update version across all files
-pnpm run sync-version              # Sync versions between files
+## Structure and configuration
 
-# Testing & Quality
-pnpm run check                     # Run all checks
-pnpm run lint                      # Lint code
-pnpm run format                    # Format code
+- `src/`: React UI, state, translations, and calls to the desktop API.
+- `src-tauri/src/`: Rust commands, profiles, proxy configuration, and service integration.
+- `src-tauri/tauri.conf.json`: desktop build and bundle configuration.
+- `scripts/`: resource preparation and release tooling.
+- `.github/workflows/`: checks and packaging workflows.
 
-# Platform specific builds
-pnpm run build:windows            # Windows build
-pnpm run build:linux              # Linux build
-pnpm run build:macos              # macOS build
-```
+Ordinary development does not require a repository `.env`. Signing and release automation use separate credentials; never commit signing keys, tokens, or real subscription URLs. Local `.env` variants are ignored.
 
-## 🤝 Contributing
+## Acknowledgements and license
 
-<div align="center">
+- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) and [Clash Verge](https://github.com/zzzgydi/clash-verge): upstream application.
+- [Tauri](https://github.com/tauri-apps/tauri) and [Vite](https://github.com/vitejs/vite): desktop and frontend tooling.
+- [Mihomo](https://github.com/MetaCubeX/mihomo) and [Clash](https://github.com/Dreamacro/clash): proxy technology.
+- [Clash for Windows](https://github.com/Fndroid/clash_for_windows_pkg): upstream inspiration.
 
-### 💝 We Love Contributors!
-
-Your contributions make **Kitsura VPN** better for everyone.
-
-</div>
-
-**🌟 Ways to Contribute:**
-
-- 🐛 **Report bugs** and suggest improvements
-- 💡 **Feature requests** and ideas
-- 🌍 **Translations** to new languages
-- 📝 **Documentation** improvements
-- 🔧 **Code contributions** and bug fixes
-
-**📖 Getting Started:**
-
-1. Read our [Contributing Guide](./CONTRIBUTING.md) for detailed guidelines
-2. Check [existing issues](https://github.com/catoo-hub/kitsura-vpn/issues) or create a new one
-3. Fork the repository and create your feature branch
-4. Submit a pull request with clear description
-
-<div align="center">
-
-**🚀 Ready to contribute?** • **📖 Read [CONTRIBUTING.md](./CONTRIBUTING.md)**
-
-</div>
-
-## Acknowledgement
-
-Clash Verge rev was based on or inspired by these projects and so on:
-
-- [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): A Clash GUI based on tauri. Supports Windows, macOS and Linux.
-- [tauri-apps/tauri](https://github.com/tauri-apps/tauri): Build smaller, faster, and more secure desktop applications with a web frontend.
-- [Dreamacro/clash](https://github.com/Dreamacro/clash): A rule-based tunnel in Go.
-- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): A rule-based tunnel in Go.
-- [Fndroid/clash_for_windows_pkg](https://github.com/Fndroid/clash_for_windows_pkg): A Windows/macOS GUI based on Clash.
-- [vitejs/vite](https://github.com/vitejs/vite): Next generation frontend tooling. It's fast!
-
-## License
-
-## 📄 License
-
-<div align="center">
-
-### 🛡️ Open Source & Free
-
-**Kitsura VPN** is released under the **GPL-3.0 License**
-
-_Building privacy tools for everyone, everywhere_
-
----
-
-<div align="center">
-  <img src="src-tauri/images/icon.png" width="32" height="32" alt="Kitsura VPN" style="margin: 0 10px;"/>
-  <strong>Made with ❤️ by the Kitsura Team</strong>
-</div>
-
-**🌟 Star us on GitHub** • **🐛 Report Issues** • **💬 Join Discussions**
-
-</div>
+[GPL-3.0 license](LICENSE) · [Contributing](CONTRIBUTING.md) · [Telegram](https://t.me/kitsuravpn)
