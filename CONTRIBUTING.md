@@ -1,6 +1,6 @@
 # CONTRIBUTING
 
-Thank you for your interest in contributing to Clash Verge Rev! This document provides guidelines and instructions to help you set up your development environment and start contributing.
+Thank you for your interest in contributing to Kitsura VPN, which is based on Clash Verge Rev! This document provides guidelines and instructions to help you set up your development environment and start contributing.
 
 ## Development Setup
 
@@ -8,7 +8,7 @@ Before you start contributing to the project, you need to set up your developmen
 
 ### Prerequisites
 
-1. **Install Rust and Node.js**: Our project requires both Rust and Node.js. Please follow the instructions provided [here](https://tauri.app/v1/guides/getting-started/prerequisites) to install them on your system.
+1. **Install Rust and Node.js**: Our project requires both Rust and Node.js. Please follow the instructions provided [here](https://v2.tauri.app/start/prerequisites/) to install them on your system.
 
 ### Setup for Windows Users
 
@@ -29,7 +29,7 @@ rustup set default-host x86_64-pc-windows-msvc
 After installing Rust and Node.js, install the necessary Node.js and Node Package Manager:
 
 ```shell
-npm install pnpm -g
+npm install --global pnpm@9.13.2
 ```
 
 ### Install Dependencies
@@ -37,7 +37,7 @@ npm install pnpm -g
 Install node packages
 
 ```shell
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 Install apt packages ONLY for Ubuntu
@@ -56,7 +56,7 @@ You have two options for downloading the clash binary:
   # Use '--force' to force update to the latest version
   # pnpm run prebuild --force
   ```
-- Manually download it from the [Mihomo release](https://github.com/MetaCubeX/mihomo/releases). After downloading, rename the binary according to the [Tauri configuration](https://tauri.app/v1/api/config#bundleconfig.externalbin).
+- Manually download it from the [Mihomo release](https://github.com/MetaCubeX/mihomo/releases). After downloading, rename the binary according to the [Tauri configuration](https://v2.tauri.app/develop/sidecar/).
 
 ### Run the Development Server
 
@@ -64,7 +64,7 @@ To run the development server, use the following command:
 
 ```shell
 pnpm dev
-# If an app instance already exists, use a different command
+# dev:diff is currently an alias of dev in package.json
 pnpm dev:diff
 ```
 
@@ -91,7 +91,7 @@ The `Artifacts` will display in the `log` in the Terminal.
 To clean rust build:
 
 ```shell
-pnpm clean
+cargo clean --manifest-path src-tauri/Cargo.toml
 ```
 
 ### Portable Version (Windows Only)
@@ -112,19 +112,19 @@ If you changed the rust code, it's recommanded to execute code style formatting 
 
 ```bash
 # For rust backend
-$ clash-verge-rev: pnpm clippy
-# For frontend (not yet).
+pnpm clippy
+# For frontend
+pnpm run web:build
 ```
 
 2. Code style formatting
 
 ```bash
 # For rust backend
-$ clash-verge-rev: cd src-tauri
-$ clash-verge-rev/src-tauri: cargo fmt
+cargo fmt --manifest-path src-tauri/Cargo.toml
 # For frontend
-$ clash-verge-rev: pnpm format:check
-$ clash-verge-rev: pnpm format
+pnpm format:check
+pnpm format
 ```
 
 Once you have made your changes:

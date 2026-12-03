@@ -10,3 +10,8 @@ scripts/_env.sh
 .tool-versions
 .idea
 .old
+
+# Local credentials; keep only the example configuration.
+.env
+.env.*
+!.env.example
